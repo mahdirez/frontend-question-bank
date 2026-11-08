@@ -13,6 +13,6 @@ export default getRequestConfig(async () => {
 
   return {
     locale: param,
-    messages: (await import(`../../messages/${param}.json`)).default,
+    messages: (await import(`../messages/${param}.json`)).default,
   };
 });

@@ -2,8 +2,10 @@
 import { useTranslations } from "next-intl";
 
 const STORAGE_KEY = "feqb:theme";
-const t = useTranslations("Common");
+
 export default function ThemeToggle() {
+  const t = useTranslations("Common");
+
   function toggle() {
     const root = document.documentElement;
     const next = root.dataset.theme === "dark" ? "light" : "dark";
