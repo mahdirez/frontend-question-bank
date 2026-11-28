@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Link } from "@/i18n/navigation";
+import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import AnswerContent from "@/components/AnswerContent";
 import { LevelBadge, TopicBadge } from "@/components/Badges";
+import { Link } from "@/i18n/navigation";
 import {
   getAdjacentQuestions,
   getAllQuestions,
@@ -14,7 +15,7 @@ import {
 type Props = { params: Promise<{ id: string }> };
 
 export function generateStaticParams() {
-  return getAllQuestions().map(q => ({ id: q.id }));
+  return getAllQuestions().map((q) => ({ id: q.id }));
 }
 
 function summarize(text: string, max = 155) {
@@ -24,16 +25,18 @@ function summarize(text: string, max = 155) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
+  const t = await getTranslations("QuestionDetail");
+  const locale = await getLocale();
   const question = getQuestionById(id);
 
-  if (!question) return { title: "Question not found" };
+  if (!question) return { title: t("notFoundTitle") };
 
   const description = summarize(question.answer);
 
   return {
     title: question.question,
     description,
-    alternates: { canonical: `/questions/${question.id}` },
+    alternates: { canonical: `/${locale}/questions/${question.id}` },
     openGraph: { title: question.question, description },
   };
 }
@@ -51,6 +54,7 @@ function DetailSkeleton() {
 
 async function QuestionContent({ params }: Props) {
   const { id } = await params;
+  const t = await getTranslations("QuestionDetail");
   const question = getQuestionById(id);
 
   if (!question) notFound();
@@ -64,7 +68,7 @@ async function QuestionContent({ params }: Props) {
         href="/questions"
         className="text-sm text-muted transition-colors hover:text-foreground"
       >
-        ← All questions
+        {t("back")}
       </Link>
 
       <div className="mt-6 flex flex-wrap items-center gap-2">
@@ -86,7 +90,7 @@ async function QuestionContent({ params }: Props) {
 
       {/* Previous / Next */}
       <nav
-        aria-label="Question navigation"
+        aria-label={t("navLabel")}
         className="mt-14 grid gap-3 sm:grid-cols-2"
       >
         {prev ? (
@@ -94,7 +98,7 @@ async function QuestionContent({ params }: Props) {
             href={`/questions/${prev.id}`}
             className="rounded-xl border border-border bg-card p-4 transition-colors hover:border-accent"
           >
-            <span className="text-xs text-muted">← Previous</span>
+            <span className="text-xs text-muted">{t("previous")}</span>
             <span className="mt-1 block text-sm font-medium leading-snug">
               {prev.question}
             </span>
@@ -108,7 +112,7 @@ async function QuestionContent({ params }: Props) {
             href={`/questions/${next.id}`}
             className="rounded-xl border border-border bg-card p-4 transition-colors hover:border-accent sm:text-end"
           >
-            <span className="text-xs text-muted">Next →</span>
+            <span className="text-xs text-muted">{t("next")}</span>
             <span className="mt-1 block text-sm font-medium leading-snug">
               {next.question}
             </span>
@@ -119,9 +123,9 @@ async function QuestionContent({ params }: Props) {
       {/* Related */}
       {related.length > 0 && (
         <section className="mt-14">
-          <h2 className="text-sm font-medium text-muted">Related questions</h2>
+          <h2 className="text-sm font-medium text-muted">{t("related")}</h2>
           <ul className="mt-3 divide-y divide-border rounded-xl border border-border bg-card">
-            {related.map(q => (
+            {related.map((q) => (
               <li key={q.id}>
                 <Link
                   href={`/questions/${q.id}`}

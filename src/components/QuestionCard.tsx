@@ -1,6 +1,8 @@
 "use client";
-import { Link } from "@/i18n/navigation";
+
 import { useId } from "react";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import type { Question } from "@/types/question";
 import AnswerContent from "./AnswerContent";
 import { LevelBadge, TopicBadge } from "./Badges";
@@ -16,6 +18,7 @@ export default function QuestionCard({
   open,
   onToggle,
 }: QuestionCardProps) {
+  const t = useTranslations("QuestionCard");
   const panelId = useId();
 
   return (
@@ -67,7 +70,7 @@ export default function QuestionCard({
               href={`/questions/${question.id}`}
               className="inline-flex text-sm text-accent transition-opacity hover:opacity-80"
             >
-              Open full page →
+              {t("openFull")}
             </Link>
           </div>
         </div>

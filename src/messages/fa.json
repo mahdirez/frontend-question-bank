@@ -67,5 +67,84 @@
     "title": "مشکلی پیش آمد",
     "description": "خطای غیرمنتظره‌ای رخ داد. لطفاً دوباره تلاش کن.",
     "retry": "تلاش دوباره"
+  },
+  "CodeBlock": {
+    "copy": "کپی",
+    "copied": "کپی شد"
+  },
+  "QuestionCard": {
+    "openFull": "مشاهده صفحه کامل ←"
+  },
+  "QuestionsPage": {
+    "metaTitle": "سوالات",
+    "metaDescription": "مرور و فیلتر سوالات فرانت‌اند بر اساس سطح و موضوع.",
+    "title": "سوالات",
+    "subtitle": "جستجو کن، فیلتر کن و خودت را در هر سطح بسنج."
+  },
+  "Explorer": {
+    "searchPlaceholder": "جستجو در سوال‌ها، پاسخ‌ها و کدها…",
+    "searchLabel": "جستجوی سوالات",
+    "clearSearch": "پاک کردن",
+    "clearSearchLabel": "پاک کردن جستجو",
+    "level": "سطح",
+    "topic": "موضوع",
+    "all": "همه",
+    "showing": "{shown, number} از {total, number} سوال",
+    "clearFilters": "پاک کردن فیلترها",
+    "expandAll": "باز کردن همه",
+    "collapseAll": "بستن همه",
+    "emptyTitle": "سوالی پیدا نشد",
+    "emptyDesc": "کلمه دیگری را امتحان کن یا چند فیلتر را بردار."
+  },
+  "QuizPage": {
+    "metaTitle": "آزمون",
+    "metaDescription": "با آزمون تصادفی فرانت‌اند خودت را بسنج و پیشرفتت را دنبال کن.",
+    "title": "آزمون",
+    "subtitle": "در ذهنت جواب بده، پاسخ را ببین و صادقانه به خودت نمره بده."
+  },
+  "QuizSetup": {
+    "progressTitle": "پیشرفت تو",
+    "masteredSummary": "{known, number} از {total, number} تسلط‌یافته",
+    "progressLabel": "سوالات تسلط‌یافته",
+    "breakdown": "{known, number} بلد · {unknown, number} برای مرور · {fresh, number} جدید",
+    "reset": "پاک کردن پیشرفت",
+    "resetConfirm": "همه پیشرفت ذخیره‌شده آزمون پاک شود؟",
+    "level": "سطح",
+    "topic": "موضوع",
+    "length": "تعداد",
+    "all": "همه",
+    "allCount": "همه ({count, number})",
+    "skipKnown": "سوال‌هایی که بلدم را رد کن",
+    "start": "شروع آزمون",
+    "noMatch": "سوالی با این گزینه‌ها پیدا نشد.",
+    "questionsCount": "{count, plural, other {# سوال}}"
+  },
+  "QuizSession": {
+    "questionOf": "سوال {current, number} از {total, number}",
+    "end": "پایان آزمون",
+    "progressLabel": "پیشرفت آزمون",
+    "reveal": "نمایش پاسخ",
+    "spaceKey": "Space",
+    "didntKnow": "بلد نبودم",
+    "knewIt": "بلد بودم"
+  },
+  "QuizResult": {
+    "yourResult": "نتیجه تو",
+    "outOf": "از {total, number}",
+    "perfect": "عالی بود! وقتش است سراغ سطح بالاتر بروی.",
+    "solid": "خوب بود. موارد اشتباه را مرور کن.",
+    "good": "شروع خوبی بود. تکرار این‌ها را محکم می‌کند.",
+    "start": "هر کسی از یک جایی شروع می‌کند. پاسخ‌ها را مرور کن و دوباره امتحان کن.",
+    "reviewMissed": "مرور {count, number} مورد اشتباه",
+    "newQuiz": "آزمون جدید",
+    "toReview": "برای مرور"
+  },
+  "QuestionDetail": {
+    "back": "→ همه سوالات",
+    "previous": "→ قبلی",
+    "next": "بعدی ←",
+    "related": "سوالات مرتبط",
+    "navLabel": "ناوبری سوالات",
+    "notFoundTitle": "سوال پیدا نشد"
   }
 }

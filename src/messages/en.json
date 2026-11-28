@@ -67,5 +67,84 @@
     "title": "Something went wrong",
     "description": "An unexpected error occurred. Please try again.",
     "retry": "Try again"
+  },
+  "CodeBlock": {
+    "copy": "Copy",
+    "copied": "Copied"
+  },
+  "QuestionCard": {
+    "openFull": "Open full page →"
+  },
+  "QuestionsPage": {
+    "metaTitle": "Questions",
+    "metaDescription": "Browse and filter frontend questions by level and topic.",
+    "title": "Questions",
+    "subtitle": "Search, filter and test yourself at every level."
+  },
+  "Explorer": {
+    "searchPlaceholder": "Search questions, answers and code…",
+    "searchLabel": "Search questions",
+    "clearSearch": "Clear",
+    "clearSearchLabel": "Clear search",
+    "level": "Level",
+    "topic": "Topic",
+    "all": "All",
+    "showing": "{shown, number} of {total, number} questions",
+    "clearFilters": "Clear filters",
+    "expandAll": "Expand all",
+    "collapseAll": "Collapse all",
+    "emptyTitle": "No questions found",
+    "emptyDesc": "Try a different keyword or remove some filters."
+  },
+  "QuizPage": {
+    "metaTitle": "Quiz",
+    "metaDescription": "Test yourself with a randomized frontend quiz and track your progress.",
+    "title": "Quiz",
+    "subtitle": "Answer in your head, reveal, then rate yourself honestly."
+  },
+  "QuizSetup": {
+    "progressTitle": "Your progress",
+    "masteredSummary": "{known, number} of {total, number} mastered",
+    "progressLabel": "Mastered questions",
+    "breakdown": "{known, number} known · {unknown, number} to review · {fresh, number} new",
+    "reset": "Reset progress",
+    "resetConfirm": "Reset all saved quiz progress?",
+    "level": "Level",
+    "topic": "Topic",
+    "length": "Length",
+    "all": "All",
+    "allCount": "All ({count, number})",
+    "skipKnown": "Skip questions I already know",
+    "start": "Start quiz",
+    "noMatch": "No questions match these options.",
+    "questionsCount": "{count, plural, one {# question} other {# questions}}"
+  },
+  "QuizSession": {
+    "questionOf": "Question {current, number} of {total, number}",
+    "end": "End quiz",
+    "progressLabel": "Quiz progress",
+    "reveal": "Reveal answer",
+    "spaceKey": "Space",
+    "didntKnow": "Didn't know",
+    "knewIt": "Knew it"
+  },
+  "QuizResult": {
+    "yourResult": "Your result",
+    "outOf": "/ {total, number}",
+    "perfect": "Perfect run. Time to try a harder level.",
+    "solid": "Solid. Review the few you missed.",
+    "good": "Good start. Repetition will lock these in.",
+    "start": "Everyone starts somewhere. Review the answers and try again.",
+    "reviewMissed": "Review {count, number} missed",
+    "newQuiz": "New quiz",
+    "toReview": "To review"
+  },
+  "QuestionDetail": {
+    "back": "← All questions",
+    "previous": "← Previous",
+    "next": "Next →",
+    "related": "Related questions",
+    "navLabel": "Question navigation",
+    "notFoundTitle": "Question not found"
   }
 }

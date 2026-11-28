@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import AnswerContent from "@/components/AnswerContent";
 import { LevelBadge, TopicBadge } from "@/components/Badges";
 import { setStatus, type Status } from "@/lib/progress";
@@ -19,6 +20,7 @@ export default function QuizSession({
   onFinish,
   onExit,
 }: QuizSessionProps) {
+  const t = useTranslations("QuizSession");
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [answers, setAnswers] = useState<Answers>({});
@@ -68,22 +70,20 @@ export default function QuizSession({
   return (
     <div>
       <div className="flex items-center justify-between text-sm text-muted">
-        <span>
-          Question {index + 1} of {total}
-        </span>
+        <span>{t("questionOf", { current: index + 1, total })}</span>
         <button
           type="button"
           onClick={onExit}
           className="transition-colors hover:text-foreground"
         >
-          End quiz
+          {t("end")}
         </button>
       </div>
 
       <div
         className="mt-3 h-1 overflow-hidden rounded-full bg-border"
         role="progressbar"
-        aria-label="Quiz progress"
+        aria-label={t("progressLabel")}
         aria-valuemin={0}
         aria-valuemax={total}
         aria-valuenow={index}
@@ -117,9 +117,9 @@ export default function QuizSession({
             onClick={() => setRevealed(true)}
             className="mt-8 w-full rounded-lg border border-border px-4 py-3 text-sm font-medium transition-colors hover:border-accent"
           >
-            Reveal answer
+            {t("reveal")}
             <kbd className="ms-2 hidden rounded border border-border px-1.5 font-mono text-[11px] text-muted sm:inline">
-              Space
+              {t("spaceKey")}
             </kbd>
           </button>
         )}
@@ -132,7 +132,7 @@ export default function QuizSession({
             onClick={() => answer("unknown")}
             className="rounded-lg border border-border px-4 py-3 text-sm font-medium transition-colors hover:border-rose-500 hover:text-rose-500"
           >
-            Didn&apos;t know
+            {t("didntKnow")}
             <kbd className="ms-2 hidden rounded border border-border px-1.5 font-mono text-[11px] text-muted sm:inline">
               1
             </kbd>
@@ -142,7 +142,7 @@ export default function QuizSession({
             onClick={() => answer("known")}
             className="rounded-lg bg-foreground px-4 py-3 text-sm font-medium text-background transition-opacity hover:opacity-90"
           >
-            Knew it
+            {t("knewIt")}
             <kbd className="ms-2 hidden rounded border border-background/30 px-1.5 font-mono text-[11px] opacity-70 sm:inline">
               2
             </kbd>

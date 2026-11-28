@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { LEVEL_META, TOPIC_META } from "@/lib/constants";
+import { useTranslations } from "next-intl";
 import {
   LEVELS,
   TOPICS,
@@ -31,6 +31,10 @@ export default function QuestionsExplorer({
 }: {
   questions: Question[];
 }) {
+  const t = useTranslations("Explorer");
+  const tl = useTranslations("Levels");
+  const tt = useTranslations("Topics");
+
   const params = useSearchParams();
   const pathname = usePathname();
   const searchRef = useRef<HTMLInputElement>(null);
@@ -80,7 +84,7 @@ export default function QuestionsExplorer({
 
   const topicCounts = useMemo(() => {
     const counts = {} as Record<Topic, number>;
-    for (const t of TOPICS) counts[t] = 0;
+    for (const tp of TOPICS) counts[tp] = 0;
     for (const q of questions) counts[q.topic]++;
     return counts;
   }, [questions]);
@@ -88,7 +92,7 @@ export default function QuestionsExplorer({
   const filtered = useMemo(() => {
     const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
 
-    return questions.filter(q => {
+    return questions.filter((q) => {
       if (level && q.level !== level) return false;
       if (topic && q.topic !== topic) return false;
       if (terms.length === 0) return true;
@@ -96,21 +100,23 @@ export default function QuestionsExplorer({
       const haystack = [
         q.question,
         q.answer,
-        TOPIC_META[q.topic].name,
+        q.topic,
+        tt(q.topic),
         q.code?.content ?? "",
       ]
         .join(" ")
         .toLowerCase();
 
-      return terms.every(term => haystack.includes(term));
+      return terms.every((term) => haystack.includes(term));
     });
-  }, [questions, level, topic, query]);
+  }, [questions, level, topic, query, tt]);
 
   const hasFilters = level !== null || topic !== null || query.trim() !== "";
-  const allOpen = filtered.length > 0 && filtered.every(q => openIds.has(q.id));
+  const allOpen =
+    filtered.length > 0 && filtered.every((q) => openIds.has(q.id));
 
   function toggleOne(id: string) {
-    setOpenIds(prev => {
+    setOpenIds((prev) => {
       const next = new Set(prev);
       if (next.has(id)) next.delete(id);
       else next.add(id);
@@ -119,7 +125,7 @@ export default function QuestionsExplorer({
   }
 
   function toggleAll() {
-    setOpenIds(prev => {
+    setOpenIds((prev) => {
       const next = new Set(prev);
       for (const q of filtered) {
         if (allOpen) next.delete(q.id);
@@ -156,9 +162,9 @@ export default function QuestionsExplorer({
           type="text"
           inputMode="search"
           value={query}
-          onChange={e => setQuery(e.target.value)}
-          placeholder="Search questions, answers and code…"
-          aria-label="Search questions"
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={t("searchPlaceholder")}
+          aria-label={t("searchLabel")}
           className="w-full rounded-xl border border-border bg-card py-2.5 ps-9 pe-16 text-sm outline-none transition-colors placeholder:text-muted focus:border-accent"
         />
 
@@ -166,10 +172,10 @@ export default function QuestionsExplorer({
           <button
             type="button"
             onClick={() => setQuery("")}
-            aria-label="Clear search"
+            aria-label={t("clearSearchLabel")}
             className="absolute end-3 top-1/2 -translate-y-1/2 text-xs text-muted transition-colors hover:text-foreground"
           >
-            Clear
+            {t("clearSearch")}
           </button>
         ) : (
           <kbd className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 rounded border border-border px-1.5 font-mono text-[11px] text-muted">
@@ -181,17 +187,17 @@ export default function QuestionsExplorer({
       {/* Filters */}
       <div className="mt-5 space-y-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="w-16 text-xs text-muted">Level</span>
+          <span className="w-16 text-xs text-muted">{t("level")}</span>
           <FilterChip
-            label="All"
+            label={t("all")}
             count={questions.length}
             active={level === null}
             onClick={() => setLevel(null)}
           />
-          {LEVELS.map(l => (
+          {LEVELS.map((l) => (
             <FilterChip
               key={l}
-              label={LEVEL_META[l].name}
+              label={tl(`${l}.name`)}
               count={levelCounts[l]}
               dotClassName={LEVEL_DOT[l]}
               active={level === l}
@@ -201,19 +207,19 @@ export default function QuestionsExplorer({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="w-16 text-xs text-muted">Topic</span>
+          <span className="w-16 text-xs text-muted">{t("topic")}</span>
           <FilterChip
-            label="All"
+            label={t("all")}
             active={topic === null}
             onClick={() => setTopic(null)}
           />
-          {TOPICS.filter(t => topicCounts[t] > 0).map(t => (
+          {TOPICS.filter((tp) => topicCounts[tp] > 0).map((tp) => (
             <FilterChip
-              key={t}
-              label={TOPIC_META[t].name}
-              count={topicCounts[t]}
-              active={topic === t}
-              onClick={() => setTopic(topic === t ? null : t)}
+              key={tp}
+              label={tt(tp)}
+              count={topicCounts[tp]}
+              active={topic === tp}
+              onClick={() => setTopic(topic === tp ? null : tp)}
             />
           ))}
         </div>
@@ -222,7 +228,7 @@ export default function QuestionsExplorer({
       {/* Toolbar */}
       <div className="mt-8 flex items-center justify-between text-sm">
         <p className="text-muted" aria-live="polite">
-          {filtered.length} of {questions.length} questions
+          {t("showing", { shown: filtered.length, total: questions.length })}
         </p>
 
         <div className="flex items-center gap-4">
@@ -232,7 +238,7 @@ export default function QuestionsExplorer({
               onClick={clearFilters}
               className="text-muted transition-colors hover:text-foreground"
             >
-              Clear filters
+              {t("clearFilters")}
             </button>
           )}
           {filtered.length > 0 && (
@@ -241,7 +247,7 @@ export default function QuestionsExplorer({
               onClick={toggleAll}
               className="text-accent transition-opacity hover:opacity-80"
             >
-              {allOpen ? "Collapse all" : "Expand all"}
+              {allOpen ? t("collapseAll") : t("expandAll")}
             </button>
           )}
         </div>
@@ -250,7 +256,7 @@ export default function QuestionsExplorer({
       {/* List */}
       {filtered.length > 0 ? (
         <div className="mt-4 space-y-3">
-          {filtered.map(q => (
+          {filtered.map((q) => (
             <QuestionCard
               key={q.id}
               question={q}
@@ -261,16 +267,14 @@ export default function QuestionsExplorer({
         </div>
       ) : (
         <div className="mt-4 rounded-xl border border-dashed border-border px-6 py-16 text-center">
-          <p className="font-medium">No questions found</p>
-          <p className="mt-1 text-sm text-muted">
-            Try a different keyword or remove some filters.
-          </p>
+          <p className="font-medium">{t("emptyTitle")}</p>
+          <p className="mt-1 text-sm text-muted">{t("emptyDesc")}</p>
           <button
             type="button"
             onClick={clearFilters}
             className="mt-5 rounded-lg border border-border px-4 py-2 text-sm font-medium transition-colors hover:bg-background"
           >
-            Clear filters
+            {t("clearFilters")}
           </button>
         </div>
       )}

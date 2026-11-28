@@ -1,7 +1,8 @@
 "use client";
 
-import { Link } from "@/i18n/navigation";
+import { useFormatter, useTranslations } from "next-intl";
 import { LevelBadge, TopicBadge } from "@/components/Badges";
+import { Link } from "@/i18n/navigation";
 import type { Question } from "@/types/question";
 import type { Answers } from "./QuizSession";
 
@@ -12,11 +13,11 @@ interface QuizResultProps {
   onNewQuiz: () => void;
 }
 
-function getMessage(percent: number) {
-  if (percent === 100) return "Perfect run. Time to try a harder level.";
-  if (percent >= 70) return "Solid. Review the few you missed.";
-  if (percent >= 40) return "Good start. Repetition will lock these in.";
-  return "Everyone starts somewhere. Review the answers and try again.";
+function getMessageKey(percent: number) {
+  if (percent === 100) return "perfect";
+  if (percent >= 70) return "solid";
+  if (percent >= 40) return "good";
+  return "start";
 }
 
 export default function QuizResult({
@@ -25,21 +26,26 @@ export default function QuizResult({
   onRetryMissed,
   onNewQuiz,
 }: QuizResultProps) {
+  const t = useTranslations("QuizResult");
+  const format = useFormatter();
+
   const total = questions.length;
-  const missed = questions.filter(q => answers[q.id] === "unknown");
+  const missed = questions.filter((q) => answers[q.id] === "unknown");
   const score = total - missed.length;
   const percent = total ? Math.round((score / total) * 100) : 0;
 
   return (
     <div>
       <div className="rounded-xl border border-border bg-card p-8 text-center">
-        <p className="text-sm text-muted">Your result</p>
+        <p className="text-sm text-muted">{t("yourResult")}</p>
         <p className="mt-2 text-5xl font-semibold tracking-tight">
-          {score}
-          <span className="text-muted"> / {total}</span>
+          {format.number(score)}{" "}
+          <span className="text-muted">{t("outOf", { total })}</span>
         </p>
-        <p className="mt-2 font-mono text-sm text-accent">{percent}%</p>
-        <p className="mt-4 text-sm text-muted">{getMessage(percent)}</p>
+        <p className="mt-2 font-mono text-sm text-accent">
+          {format.number(percent / 100, { style: "percent" })}
+        </p>
+        <p className="mt-4 text-sm text-muted">{t(getMessageKey(percent))}</p>
       </div>
 
       <div className="mt-6 flex flex-wrap gap-3">
@@ -49,7 +55,7 @@ export default function QuizResult({
             onClick={() => onRetryMissed(missed)}
             className="rounded-lg bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-90"
           >
-            Review {missed.length} missed
+            {t("reviewMissed", { count: missed.length })}
           </button>
         )}
         <button
@@ -57,15 +63,15 @@ export default function QuizResult({
           onClick={onNewQuiz}
           className="rounded-lg border border-border px-5 py-2.5 text-sm font-medium transition-colors hover:bg-card"
         >
-          New quiz
+          {t("newQuiz")}
         </button>
       </div>
 
       {missed.length > 0 && (
         <section className="mt-12">
-          <h2 className="text-sm font-medium text-muted">To review</h2>
+          <h2 className="text-sm font-medium text-muted">{t("toReview")}</h2>
           <ul className="mt-3 divide-y divide-border rounded-xl border border-border bg-card">
-            {missed.map(q => (
+            {missed.map((q) => (
               <li key={q.id}>
                 <Link
                   href={`/questions/${q.id}`}

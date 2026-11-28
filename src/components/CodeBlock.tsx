@@ -1,9 +1,11 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import type { CodeSnippet } from "@/types/question";
 
 export default function CodeBlock({ language, content }: CodeSnippet) {
+  const t = useTranslations("CodeBlock");
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -32,7 +34,7 @@ export default function CodeBlock({ language, content }: CodeSnippet) {
           onClick={handleCopy}
           className="text-xs text-muted transition-colors hover:text-foreground"
         >
-          {copied ? "Copied" : "Copy"}
+          {copied ? t("copied") : t("copy")}
         </button>
       </div>
       <pre className="overflow-x-auto p-4 font-mono text-[13px] leading-relaxed">

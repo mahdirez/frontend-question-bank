@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import QuestionsExplorer from "@/components/QuestionsExplorer";
 import { getAllQuestions } from "@/lib/questions";
 
-export const metadata: Metadata = {
-  title: "Questions",
-  description: "Browse and filter frontend questions by level and topic.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("QuestionsPage");
+
+  return {
+    title: t("metaTitle"),
+    description: t("metaDescription"),
+  };
+}
 
 function ExplorerSkeleton() {
   return (
@@ -23,15 +28,14 @@ function ExplorerSkeleton() {
   );
 }
 
-export default function QuestionsPage() {
+export default async function QuestionsPage() {
+  const t = await getTranslations("QuestionsPage");
   const questions = getAllQuestions();
 
   return (
     <section className="py-12">
-      <h1 className="text-3xl font-semibold tracking-tight">Questions</h1>
-      <p className="mt-2 mb-8 text-muted">
-        Search, filter and test yourself at every level.
-      </p>
+      <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
+      <p className="mt-2 mb-8 text-muted">{t("subtitle")}</p>
 
       <Suspense fallback={<ExplorerSkeleton />}>
         <QuestionsExplorer questions={questions} />
